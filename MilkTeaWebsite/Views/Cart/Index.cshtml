@@ -1,0 +1,84 @@
+﻿@model List<MilkTeaWebsite.Models.CartItem>
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+}
+
+<h3 class="mb-3">Giỏ hàng</h3>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>Giỏ hàng hiện đang trống.</p>
+    <a href="@Url.Action("Index", "Product")" class="btn btn-outline-primary">Quay lại danh sách sản phẩm</a>
+}
+else
+{
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Tên sản phẩm</th>
+                <th style="width: 140px;">Giá tiền</th>
+                <th style="width: 180px;">Số lượng</th>
+                <th style="width: 150px;">Thành tiền</th>
+                <th style="width: 110px;">Gỡ bỏ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var item = Model[i];
+                <tr>
+                    <td>
+                        <div class="fw-bold">@item.ProductName</div>
+                        <div class="small text-muted">
+                            @item.Size | @item.SugarLevel | @item.IceLevel | @item.Topping
+                        </div>
+                    </td>
+                    <td>@item.Price.ToString("N0") VNĐ</td>
+                    <td>
+                        <form action="@Url.Action("UpdateQuantity", "Cart")" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="index" value="@i" />
+                            <input type="number" name="quantity" value="@item.Quantity" min="1" max="50" class="form-control form-control-sm" style="width: 70px;" />
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Cập nhật</button>
+                        </form>
+                    </td>
+                    <td class="fw-bold">@item.Subtotal.ToString("N0") VNĐ</td>
+                    <td>
+                        <a href="@Url.Action("RemoveItem", "Cart", new { index = i })" class="btn btn-outline-danger btn-sm">Gỡ bỏ</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <p class="fs-5 mb-0">
+            <strong>Tổng tiền của giỏ hàng:</strong>
+            <span class="text-primary fw-bold">@(((int)ViewBag.TotalAmount).ToString("N0")) VNĐ</span>
+        </p>
+        <a href="@Url.Action("ClearCart", "Cart")" class="btn btn-outline-danger btn-sm">Xóa toàn bộ giỏ hàng</a>
+    </div>
+
+    <div class="border p-4 bg-light" style="max-width: 600px;">
+        <h5 class="mb-3">Thông tin giao hàng &amp; Thanh toán</h5>
+        <form action="@Url.Action("Checkout", "Cart")" method="post">
+            <div class="mb-3">
+                <label for="receiverName" class="form-label">Tên người nhận</label>
+                <input type="text" id="receiverName" name="receiverName" value="@ViewBag.ReceiverName" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="phone" class="form-label">Số điện thoại</label>
+                <input type="text" id="phone" name="phone" value="@ViewBag.Phone" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="address" class="form-label">Địa chỉ giao hàng</label>
+                <input type="text" id="address" name="address" value="@ViewBag.Address" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary me-2">Thanh toán</button>
+            <a href="@Url.Action("Index", "Product")" class="btn btn-outline-secondary">Tiếp tục chọn món</a>
+        </form>
+    </div>
+}

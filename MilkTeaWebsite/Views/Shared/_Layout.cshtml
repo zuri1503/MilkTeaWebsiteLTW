@@ -1,0 +1,57 @@
+﻿@{
+    var sessionCart = Session["Cart"] as List<MilkTeaWebsite.Models.CartItem>;
+    int navCartCount = 0;
+    if (sessionCart != null)
+    {
+        foreach (var c in sessionCart)
+        {
+            navCartCount += c.Quantity;
+        }
+    }
+@*  *@}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Website Bán Trà Sữa</title>
+    <link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+</head>
+<body class="bg-white">
+    <header class="border-bottom bg-light py-3 mb-4">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h5 class="mb-0">
+                <a href="@Url.Action("Index", "Home")" class="text-decoration-none text-dark fw-bold">
+                    Website Bán Trà Sữa
+                </a>
+            </h5>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <a href="@Url.Action("Index", "Home")" class="text-decoration-none text-dark">Trang chủ</a>
+                <a href="@Url.Action("Index", "Product")" class="text-decoration-none text-dark">Sản phẩm</a>
+                <a href="@Url.Action("Index", "Cart")" class="text-decoration-none text-dark">
+                    Giỏ hàng (@navCartCount)
+                </a>
+                @if (Session["AccountId"] != null)
+                {
+                    <a href="@Url.Action("History", "Cart")" class="text-decoration-none text-dark">Lịch sử đơn hàng</a>
+                    <span class="text-muted">Xin chào, <strong>@Session["Username"]</strong></span>
+                    <a href="@Url.Action("Logout", "Auth")" class="btn btn-outline-secondary btn-sm">Đăng xuất</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Auth")" class="btn btn-outline-primary btn-sm">Đăng nhập</a>
+                    <a href="@Url.Action("Register", "Auth")" class="btn btn-primary btn-sm">Đăng ký</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="container mt-5 pt-3 border-top text-muted">
+        <p class="small">Website Bán Trà Sữa - MSSV: 2500017501</p>
+    </footer>
+</body>
+</html>

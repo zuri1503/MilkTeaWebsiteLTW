@@ -1,0 +1,80 @@
+﻿@model MilkTeaWebsite.Products
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Chi tiết sản phẩm</h3>
+    <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-primary">
+        Xem giỏ hàng (@ViewBag.CartCount)
+    </a>
+</div>
+
+<div class="border p-4 bg-light" style="max-width: 720px;">
+    <p class="text-muted small mb-1">
+        Danh mục: <strong>@(Model.Categories != null ? Model.Categories.CategoryName : "")</strong>
+    </p>
+    <h4 class="fw-bold mb-2">@Model.ProductName</h4>
+    <p class="fs-5 fw-bold text-primary mb-3">Giá tiền: @Model.Price.ToString("N0") VNĐ</p>
+    <p class="mb-4">
+        <strong>Mô tả chi tiết:</strong> @Model.Description
+    </p>
+
+    <hr />
+
+    <form action="@Url.Action("AddItem", "Cart")" method="post">
+        <input type="hidden" name="id" value="@Model.ProductId" />
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label for="size" class="form-label fw-bold">Kích cỡ</label>
+                <select id="size" name="size" class="form-select">
+                    <option value="Size M">Size M (Giá gốc)</option>
+                    <option value="Size L">Size L (+5.000 VNĐ)</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label for="topping" class="form-label fw-bold">Topping thêm</label>
+                <select id="topping" name="topping" class="form-select">
+                    <option value="Không topping">Không topping (+0 VNĐ)</option>
+                    <option value="Trân châu đen">Trân châu đen (+5.000 VNĐ)</option>
+                    <option value="Trân châu trắng">Trân châu trắng (+5.000 VNĐ)</option>
+                    <option value="Thạch phô mai">Thạch phô mai (+7.000 VNĐ)</option>
+                    <option value="Pudding trứng">Pudding trứng (+7.000 VNĐ)</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label for="sugarLevel" class="form-label fw-bold">Mức đường</label>
+                <select id="sugarLevel" name="sugarLevel" class="form-select">
+                    <option value="100% đường">100% đường</option>
+                    <option value="70% đường">70% đường</option>
+                    <option value="50% đường">50% đường</option>
+                    <option value="0% đường">0% đường</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label for="iceLevel" class="form-label fw-bold">Mức đá</label>
+                <select id="iceLevel" name="iceLevel" class="form-select">
+                    <option value="100% đá">100% đá</option>
+                    <option value="50% đá">50% đá</option>
+                    <option value="Không đá">Không đá</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label for="quantity" class="form-label fw-bold">Số lượng</label>
+                <input type="number" id="quantity" name="quantity" value="1" min="1" max="50" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary">Cho vào giỏ hàng</button>
+            <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-primary">Xem giỏ hàng</a>
+            <a href="@Url.Action("Index", "Product")" class="btn btn-outline-secondary">Quay lại danh sách</a>
+        </div>
+    </form>
+</div>

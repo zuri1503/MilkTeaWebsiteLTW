@@ -1,0 +1,51 @@
+﻿@{
+    ViewBag.Title = "Đăng ký tài khoản";
+}
+
+<div style="max-width: 480px; margin: 20px auto;">
+    <h3 class="mb-3">Đăng ký tài khoản</h3>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+    }
+
+    <form action="@Url.Action("Register", "Auth")" method="post" class="border p-4 bg-light">
+        <div class="mb-3">
+            <label for="username" class="form-label">Tên đăng nhập (*)</label>
+            <input type="text" id="username" name="username" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Mật khẩu (*)</label>
+            <input type="password" id="password" name="password" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Xác nhận mật khẩu (*)</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="fullName" class="form-label">Họ tên</label>
+            <input type="text" id="fullName" name="fullName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label for="phone" class="form-label">Số điện thoại</label>
+            <input type="text" id="phone" name="phone" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label for="address" class="form-label">Địa chỉ giao hàng</label>
+            <input type="text" id="address" name="address" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mb-3">Đăng ký</button>
+
+        <div class="text-center small">
+            Đã có tài khoản?
+            <a href="@Url.Action("Login", "Auth")">Quay lại đăng nhập</a>
+        </div>
+    </form>
+</div>
