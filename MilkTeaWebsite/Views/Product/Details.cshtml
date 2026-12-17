@@ -1,80 +1,133 @@
 ﻿@model MilkTeaWebsite.Products
 
 @{
-    ViewBag.Title = "Chi tiết sản phẩm";
+    ViewBag.Title = Model.ProductName;
+    string productImg = !string.IsNullOrEmpty(Model.ImagePath) ? Model.ImagePath : "~/Content/Images/product-1.jpg";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h3 class="mb-0">Chi tiết sản phẩm</h3>
-    <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-primary">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-decoration-none text-muted">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Product")" class="text-decoration-none text-muted">Thực đơn</a></li>
+            <li class="breadcrumb-item active fw-semibold" aria-current="page">@Model.ProductName</li>
+        </ol>
+    </nav>
+    <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-kpt btn-sm rounded-pill px-3">
         Xem giỏ hàng (@ViewBag.CartCount)
     </a>
 </div>
 
-<div class="border p-4 bg-light" style="max-width: 720px;">
-    <p class="text-muted small mb-1">
-        Danh mục: <strong>@(Model.Categories != null ? Model.Categories.CategoryName : "")</strong>
-    </p>
-    <h4 class="fw-bold mb-2">@Model.ProductName</h4>
-    <p class="fs-5 fw-bold text-primary mb-3">Giá tiền: @Model.Price.ToString("N0") VNĐ</p>
-    <p class="mb-4">
-        <strong>Mô tả chi tiết:</strong> @Model.Description
-    </p>
-
-    <hr />
-
-    <form action="@Url.Action("AddItem", "Cart")" method="post">
-        <input type="hidden" name="id" value="@Model.ProductId" />
-
-        <div class="row g-3 mb-3">
-            <div class="col-md-6">
-                <label for="size" class="form-label fw-bold">Kích cỡ</label>
-                <select id="size" name="size" class="form-select">
-                    <option value="Size M">Size M (Giá gốc)</option>
-                    <option value="Size L">Size L (+5.000 VNĐ)</option>
-                </select>
-            </div>
-
-            <div class="col-md-6">
-                <label for="topping" class="form-label fw-bold">Topping thêm</label>
-                <select id="topping" name="topping" class="form-select">
-                    <option value="Không topping">Không topping (+0 VNĐ)</option>
-                    <option value="Trân châu đen">Trân châu đen (+5.000 VNĐ)</option>
-                    <option value="Trân châu trắng">Trân châu trắng (+5.000 VNĐ)</option>
-                    <option value="Thạch phô mai">Thạch phô mai (+7.000 VNĐ)</option>
-                    <option value="Pudding trứng">Pudding trứng (+7.000 VNĐ)</option>
-                </select>
-            </div>
-
-            <div class="col-md-4">
-                <label for="sugarLevel" class="form-label fw-bold">Mức đường</label>
-                <select id="sugarLevel" name="sugarLevel" class="form-select">
-                    <option value="100% đường">100% đường</option>
-                    <option value="70% đường">70% đường</option>
-                    <option value="50% đường">50% đường</option>
-                    <option value="0% đường">0% đường</option>
-                </select>
-            </div>
-
-            <div class="col-md-4">
-                <label for="iceLevel" class="form-label fw-bold">Mức đá</label>
-                <select id="iceLevel" name="iceLevel" class="form-select">
-                    <option value="100% đá">100% đá</option>
-                    <option value="50% đá">50% đá</option>
-                    <option value="Không đá">Không đá</option>
-                </select>
-            </div>
-
-            <div class="col-md-4">
-                <label for="quantity" class="form-label fw-bold">Số lượng</label>
-                <input type="number" id="quantity" name="quantity" value="1" min="1" max="50" class="form-control" />
+<div class="kpt-panel p-3 p-md-4 p-lg-5">
+    <div class="row g-4 align-items-start">
+        <div class="col-md-5">
+            <div class="position-relative">
+                <img src="@Url.Content(productImg)"
+                     alt="@Model.ProductName"
+                     width="600"
+                     height="450"
+                     class="kpt-detail-img"
+                     onerror="this.src='@Url.Content("~/Content/Images/product-1.jpg")'" />
+                @if (Model.Categories != null)
+                {
+                    <span class="kpt-cat-badge">@Model.Categories.CategoryName</span>
+                }
             </div>
         </div>
 
-        <div class="mt-4 d-flex flex-wrap gap-2">
-            <button type="submit" class="btn btn-primary">Cho vào giỏ hàng</button>
-            <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-primary">Xem giỏ hàng</a>
-            <a href="@Url.Action("Index", "Product")" class="btn btn-outline-secondary">Quay lại danh sách</a>
+        <div class="col-md-7">
+            <h1 class="h3 fw-bold mb-2 text-kpt-dark">@Model.ProductName</h1>
+            <p class="fs-4 fw-bold text-kpt-price mb-3">
+                @Model.Price.ToString("N0") VNĐ
+                <span class="small fw-normal text-muted">(Size M)</span>
+            </p>
+
+            <div class="kpt-soft-box p-3 mb-4 small">
+                <strong class="d-block mb-1 text-kpt-dark">Mô tả chi tiết</strong>
+                <span class="text-muted">@Model.Description</span>
+            </div>
+
+            <form action="@Url.Action("AddItem", "Cart")" method="post">
+                <input type="hidden" name="id" value="@Model.ProductId" />
+
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                        <label for="size" class="form-label small fw-semibold">Kích cỡ</label>
+                        <select id="size" name="size" class="form-select form-select-sm" onchange="updateEstimatedPrice()">
+                            <option value="Size M" data-extra="0">Size M (Giá gốc)</option>
+                            <option value="Size L" data-extra="5000">Size L (+5.000 VNĐ)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="topping" class="form-label small fw-semibold">Topping thêm</label>
+                        <select id="topping" name="topping" class="form-select form-select-sm" onchange="updateEstimatedPrice()">
+                            <option value="Không topping" data-extra="0">Không topping (+0 VNĐ)</option>
+                            <option value="Trân châu đen" data-extra="5000">Trân châu đen (+5.000 VNĐ)</option>
+                            <option value="Trân châu trắng" data-extra="5000">Trân châu trắng (+5.000 VNĐ)</option>
+                            <option value="Thạch phô mai" data-extra="7000">Thạch phô mai (+7.000 VNĐ)</option>
+                            <option value="Pudding trứng" data-extra="7000">Pudding trứng (+7.000 VNĐ)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label for="sugarLevel" class="form-label small fw-semibold">Mức đường</label>
+                        <select id="sugarLevel" name="sugarLevel" class="form-select form-select-sm">
+                            <option value="100% đường">100% đường</option>
+                            <option value="70% đường">70% đường</option>
+                            <option value="50% đường">50% đường</option>
+                            <option value="0% đường">0% đường</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label for="iceLevel" class="form-label small fw-semibold">Mức đá</label>
+                        <select id="iceLevel" name="iceLevel" class="form-select form-select-sm">
+                            <option value="100% đá">100% đá</option>
+                            <option value="50% đá">50% đá</option>
+                            <option value="Không đá">Không đá</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label for="quantity" class="form-label small fw-semibold">Số lượng</label>
+                        <input type="number" id="quantity" name="quantity" value="1" min="1" max="50" inputmode="numeric" class="form-control form-control-sm" oninput="updateEstimatedPrice()" />
+                    </div>
+                </div>
+
+                <div class="kpt-soft-box p-3 d-flex justify-content-between align-items-center mb-4">
+                    <span class="small fw-semibold">Tạm tính:</span>
+                    <strong id="estimatedPrice" class="fs-5 text-kpt-price">@Model.Price.ToString("N0") VNĐ</strong>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-kpt rounded-pill px-4">Cho vào giỏ hàng</button>
+                    <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-kpt rounded-pill px-4">Xem giỏ hàng</a>
+                    <a href="@Url.Action("Index", "Product")" class="btn btn-outline-secondary rounded-pill px-3">Quay lại thực đơn</a>
+                </div>
+            </form>
         </div>
-    </form>
+    </div>
 </div>
+
+<script>
+    function updateEstimatedPrice() {
+        var basePrice = @Model.Price;
+        var sizeSelect = document.getElementById("size");
+        var toppingSelect = document.getElementById("topping");
+        var qtyInput = document.getElementById("quantity");
+
+        var sizeExtra = parseInt(sizeSelect.options[sizeSelect.selectedIndex].getAttribute("data-extra")) || 0;
+        var toppingExtra = parseInt(toppingSelect.options[toppingSelect.selectedIndex].getAttribute("data-extra")) || 0;
+        var qty = parseInt(qtyInput.value) || 1;
+        if (qty < 1) {
+            qty = 1;
+        }
+        if (qty > 50) {
+            qty = 50;
+        }
+
+        var total = (basePrice + sizeExtra + toppingExtra) * qty;
+        document.getElementById("estimatedPrice").innerText = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " VNĐ";
+    }
+</script>

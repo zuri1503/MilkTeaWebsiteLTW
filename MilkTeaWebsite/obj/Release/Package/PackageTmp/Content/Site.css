@@ -1,0 +1,400 @@
+﻿:root {
+    --kpt-bg: #FBF7F2;
+    --kpt-surface: #FFFFFF;
+    --kpt-cream: #F5ECE1;
+    --kpt-primary: #6F4E37;
+    --kpt-primary-hover: #563B28;
+    --kpt-accent: #A85F2D;
+    --kpt-dark: #3A2418;
+    --kpt-border: #E8DDD0;
+    --kpt-text: #2D211B;
+    --kpt-muted: #706259;
+}
+
+body {
+    background-color: var(--kpt-bg);
+    color: var(--kpt-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+.kpt-skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1080;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background-color: var(--kpt-dark);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Navbar */
+.kpt-navbar {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--kpt-border);
+    box-shadow: 0 2px 12px rgba(58, 36, 24, 0.05);
+}
+
+.kpt-brand-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background-color: var(--kpt-primary);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar .nav-link {
+    color: var(--kpt-text);
+    font-weight: 500;
+    padding-inline: 0.8rem;
+}
+
+.navbar .nav-link:hover {
+    color: var(--kpt-primary);
+}
+
+.navbar .nav-link[aria-current="page"] {
+    color: var(--kpt-primary);
+    font-weight: 700;
+    border-bottom: 2px solid var(--kpt-primary);
+}
+
+.kpt-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    border-radius: 999px;
+    border: 1px solid var(--kpt-primary);
+    background-color: transparent;
+    color: var(--kpt-primary);
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.kpt-user-pill strong {
+    color: var(--kpt-dark);
+    transition: color 0.15s ease;
+}
+
+.kpt-user-pill:hover,
+.kpt-user-pill:focus,
+.kpt-user-pill[aria-current="page"] {
+    background-color: var(--kpt-primary);
+    border-color: var(--kpt-primary);
+    color: #FFFFFF;
+}
+
+.kpt-user-pill:hover strong,
+.kpt-user-pill:focus strong,
+.kpt-user-pill[aria-current="page"] strong {
+    color: #FFFFFF;
+}
+
+.kpt-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--kpt-primary);
+    color: #FFFFFF;
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Buttons & Text Utilities */
+.btn-kpt {
+    background-color: var(--kpt-primary);
+    border-color: var(--kpt-primary);
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.btn-kpt:hover,
+.btn-kpt:focus {
+    background-color: var(--kpt-primary-hover);
+    border-color: var(--kpt-primary-hover);
+    color: #FFFFFF;
+}
+
+.btn-outline-kpt {
+    color: var(--kpt-primary);
+    border-color: var(--kpt-primary);
+    background-color: transparent;
+    font-weight: 500;
+}
+
+.btn-outline-kpt:hover,
+.btn-outline-kpt:focus,
+.btn-outline-kpt[aria-current="page"] {
+    background-color: var(--kpt-primary);
+    border-color: var(--kpt-primary);
+    color: #FFFFFF;
+}
+
+.text-kpt {
+    color: var(--kpt-primary);
+}
+
+.text-kpt-dark {
+    color: var(--kpt-dark);
+}
+
+.text-kpt-price {
+    color: var(--kpt-accent);
+}
+
+/* Panels & Hero */
+.kpt-panel {
+    background-color: var(--kpt-surface);
+    border: 1px solid var(--kpt-border);
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(58, 36, 24, 0.04);
+}
+
+.kpt-hero {
+    background: linear-gradient(135deg, #FFFDFB 0%, #F5EAE0 100%);
+    border: 1px solid var(--kpt-border);
+    border-radius: 1.15rem;
+    box-shadow: 0 6px 20px rgba(58, 36, 24, 0.05);
+}
+
+.kpt-hero-grid-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 4px 12px rgba(58, 36, 24, 0.08);
+    display: block;
+}
+
+.kpt-soft-box {
+    background-color: var(--kpt-cream);
+    border: 1px solid var(--kpt-border);
+    border-radius: 0.75rem;
+}
+
+/* Product Cards */
+.kpt-card {
+    background-color: var(--kpt-surface);
+    border: 1px solid var(--kpt-border);
+    border-radius: 0.9rem;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(58, 36, 24, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kpt-card:hover {
+    transform: translateY(-3px);
+    border-color: #D8C4AE;
+    box-shadow: 0 10px 24px rgba(58, 36, 24, 0.1);
+}
+
+.kpt-card-title {
+    color: var(--kpt-dark);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.kpt-card-title:hover {
+    color: var(--kpt-primary);
+}
+
+.kpt-img-box {
+    position: relative;
+    overflow: hidden;
+    background-color: #EFE8DF;
+}
+
+.kpt-card-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.kpt-card:hover .kpt-card-img {
+    transform: scale(1.04);
+}
+
+.kpt-cat-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: var(--kpt-dark);
+    border: 1px solid var(--kpt-border);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+.kpt-desc {
+    color: var(--kpt-muted);
+    font-size: 0.86rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Filter Pills */
+.kpt-pill {
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid var(--kpt-border);
+    background-color: #FFFFFF;
+    color: var(--kpt-text);
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.kpt-pill:hover {
+    background-color: var(--kpt-cream);
+    border-color: var(--kpt-primary);
+    color: var(--kpt-primary);
+}
+
+.kpt-pill.active {
+    background-color: var(--kpt-primary);
+    border-color: var(--kpt-primary);
+    color: #FFFFFF;
+}
+
+/* Details & Thumbnails */
+.kpt-detail-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.85rem;
+    border: 1px solid var(--kpt-border);
+    background-color: #EFE8DF;
+    display: block;
+}
+
+.kpt-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    border: 1px solid var(--kpt-border);
+    flex-shrink: 0;
+}
+
+/* Tables & Forms */
+.kpt-table > :not(caption) > * > * {
+    border-bottom-color: var(--kpt-border);
+}
+
+.kpt-table thead th {
+    background-color: var(--kpt-cream);
+    color: var(--kpt-dark);
+    font-weight: 600;
+    font-size: 0.88rem;
+    border-bottom: 1px solid var(--kpt-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--kpt-primary);
+    box-shadow: 0 0 0 0.2rem rgba(111, 78, 55, 0.16);
+}
+
+.form-control:user-invalid,
+.form-select:user-invalid {
+    border-color: #DC3545;
+}
+
+:focus-visible {
+    outline: 2px solid var(--kpt-primary);
+    outline-offset: 2px;
+}
+
+/* Invoice & Auth Header */
+.kpt-invoice-head {
+    background-color: var(--kpt-dark);
+    color: #FAF3E8;
+    border-radius: 0.95rem 0.95rem 0 0;
+}
+
+/* Footer */
+.kpt-footer {
+    background-color: var(--kpt-dark);
+    color: #E7D9C9;
+    margin-top: 3.5rem;
+}
+
+.kpt-footer a {
+    color: #F5E8D9;
+    text-decoration: none;
+}
+
+.kpt-footer a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kpt-card,
+    .kpt-card-img,
+    .kpt-pill,
+    .kpt-user-pill,
+    .kpt-user-pill strong,
+    .kpt-card-title {
+        transition: none;
+    }
+
+    .kpt-card:hover,
+    .kpt-card:hover .kpt-card-img {
+        transform: none;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background-color: #FFFFFF !important;
+    }
+
+    .kpt-panel {
+        box-shadow: none !important;
+        border-color: #CCCCCC !important;
+    }
+}

@@ -4,40 +4,59 @@
     ViewBag.Title = "Lịch sử đơn hàng";
 }
 
-<h3 class="mb-3">Lịch sử đơn hàng</h3>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex align-items-center gap-2">
+        <h1 class="h3 fw-bold mb-0 text-kpt-dark">Lịch sử đơn hàng</h1>
+        @if (Model != null && Model.Count > 0)
+        {
+            <span class="badge rounded-pill text-bg-light border text-kpt">@Model.Count đơn hàng</span>
+        }
+    </div>
+    <a href="@Url.Action("Index", "Product")" class="btn btn-kpt btn-sm rounded-pill px-3">Đặt thêm món</a>
+</div>
 
 @if (Model == null || Model.Count == 0)
 {
-    <p>Bạn chưa có đơn hàng nào.</p>
-    <a href="@Url.Action("Index", "Product")" class="btn btn-outline-primary">Xem danh sách sản phẩm</a>
+    <div class="kpt-panel p-5 text-center mx-auto" style="max-width: 520px;">
+        <h2 class="h5 fw-bold mb-2">Bạn chưa có đơn hàng nào</h2>
+        <p class="small text-muted mb-4">Các hóa đơn sau khi thanh toán sẽ được lưu lại tại đây.</p>
+        <a href="@Url.Action("Index", "Product")" class="btn btn-kpt rounded-pill px-4">Xem thực đơn</a>
+    </div>
 }
 else
 {
-    <table class="table table-bordered">
-        <thead class="table-light">
-            <tr>
-                <th style="width: 110px;">Mã hóa đơn</th>
-                <th style="width: 180px;">Ngày lập</th>
-                <th>Người nhận</th>
-                <th>Địa chỉ giao hàng</th>
-                <th style="width: 150px;">Tổng tiền</th>
-                <th style="width: 130px;">Chi tiết</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var invoice in Model)
-            {
-                <tr>
-                    <td>#@invoice.InvoiceId</td>
-                    <td>@invoice.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
-                    <td>@invoice.ReceiverName (@invoice.Phone)</td>
-                    <td>@invoice.Address</td>
-                    <td class="fw-bold">@invoice.TotalAmount.ToString("N0") VNĐ</td>
-                    <td>
-                        <a href="@Url.Action("Invoice", "Cart", new { id = invoice.InvoiceId })" class="btn btn-outline-primary btn-sm">Xem hóa đơn</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <div class="kpt-panel p-3 p-md-4">
+        <div class="table-responsive">
+            <table class="table kpt-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 110px;">Mã hóa đơn</th>
+                        <th style="width: 165px;">Ngày lập</th>
+                        <th>Người nhận</th>
+                        <th>Địa chỉ giao hàng</th>
+                        <th class="text-end" style="width: 140px;">Tổng tiền</th>
+                        <th class="text-end" style="width: 130px;">Chi tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var invoice in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">#@invoice.InvoiceId</td>
+                            <td class="small text-muted">@invoice.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <div class="fw-semibold">@invoice.ReceiverName</div>
+                                <div class="small text-muted">@invoice.Phone</div>
+                            </td>
+                            <td class="small">@invoice.Address</td>
+                            <td class="text-end fw-bold text-kpt-price">@invoice.TotalAmount.ToString("N0") VNĐ</td>
+                            <td class="text-end">
+                                <a href="@Url.Action("Invoice", "Cart", new { id = invoice.InvoiceId })" class="btn btn-outline-kpt btn-sm rounded-pill px-3">Xem hóa đơn</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
 }

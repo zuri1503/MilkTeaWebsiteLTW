@@ -1,0 +1,108 @@
+﻿@model List<MilkTeaWebsite.Products>
+
+@{
+    ViewBag.Title = "Trang chủ";
+    int totalProducts = ViewBag.TotalProducts != null ? (int)ViewBag.TotalProducts : 16;
+    var heroProducts = ViewBag.HeroProducts as List<MilkTeaWebsite.Products>;
+}
+
+<section class="kpt-hero p-4 p-md-5 mb-5">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+            <span class="badge rounded-pill text-bg-light border text-kpt px-3 py-2 mb-3">
+                Trà sữa &bull; Trà trái cây &bull; Đá xay
+            </span>
+            <h1 class="display-6 fw-bold mb-3 text-kpt-dark">
+                KhoaPugTea &mdash; Hương vị trà sữa chuẩn gu mỗi ngày
+            </h1>
+            <p class="text-muted mb-4">
+                @totalProducts món trà sữa, trà trái cây tươi và đá xay mát lạnh. Tùy chọn kích cỡ, mức đường, mức đá và topping yêu thích ngay trên web.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+                @if (Session["AccountId"] != null)
+                {
+                    <a href="@Url.Action("Index", "Product")" class="btn btn-kpt rounded-pill px-4">Xem thực đơn</a>
+                    <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-kpt rounded-pill px-4">Xem giỏ hàng</a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Auth")" class="btn btn-kpt rounded-pill px-4">Đăng nhập đặt món</a>
+                    <a href="@Url.Action("Register", "Auth")" class="btn btn-outline-kpt rounded-pill px-4">Đăng ký tài khoản</a>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="row g-2">
+                @if (heroProducts != null && heroProducts.Count > 0)
+                {
+                    foreach (var hero in heroProducts)
+                    {
+                        string heroImg = !string.IsNullOrEmpty(hero.ImagePath) ? hero.ImagePath : "~/Content/Images/product-1.jpg";
+                        <div class="col-6">
+                            <img src="@Url.Content(heroImg)"
+                                 alt="@hero.ProductName"
+                                 width="320"
+                                 height="240"
+                                 decoding="async"
+                                 class="kpt-hero-grid-img"
+                                 onerror="this.src='@Url.Content("~/Content/Images/product-1.jpg")'" />
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (Model != null && Model.Count > 0)
+{
+    <section>
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <h2 class="h4 fw-bold mb-0 text-kpt-dark">Món nổi bật</h2>
+            <a href="@Url.Action("Index", "Product")" class="btn btn-outline-kpt btn-sm rounded-pill px-3">Xem đủ @totalProducts món &rarr;</a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            @foreach (var product in Model)
+            {
+                string productImg = !string.IsNullOrEmpty(product.ImagePath) ? product.ImagePath : "~/Content/Images/product-1.jpg";
+                <div class="col">
+                    <article class="card kpt-card h-100">
+                        <div class="kpt-img-box">
+                            <a href="@Url.Action("Details", "Product", new { id = product.ProductId })">
+                                <img src="@Url.Content(productImg)"
+                                     alt="@product.ProductName"
+                                     width="400"
+                                     height="300"
+                                     loading="lazy"
+                                     decoding="async"
+                                     class="kpt-card-img"
+                                     onerror="this.src='@Url.Content("~/Content/Images/product-1.jpg")'" />
+                            </a>
+                            @if (product.Categories != null)
+                            {
+                                <span class="kpt-cat-badge">@product.Categories.CategoryName</span>
+                            }
+                        </div>
+                        <div class="card-body d-flex flex-column p-3">
+                            <h3 class="h6 fw-bold mb-2">
+                                <a href="@Url.Action("Details", "Product", new { id = product.ProductId })" class="kpt-card-title">
+                                    @product.ProductName
+                                </a>
+                            </h3>
+                            <p class="kpt-desc flex-grow-1 mb-3">@product.Description</p>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <span class="fw-bold text-kpt-price fs-6">@product.Price.ToString("N0") VNĐ</span>
+                                <a href="@Url.Action("Details", "Product", new { id = product.ProductId })" class="btn btn-kpt btn-sm rounded-pill px-3">
+                                    Chi tiết
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </section>
+}

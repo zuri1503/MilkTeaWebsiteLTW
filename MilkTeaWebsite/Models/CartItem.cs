@@ -4,6 +4,7 @@
     {
         public int ProductId { get; set; }
         public string ProductName { get; set; }
+        public string ImagePath { get; set; }
         public string Size { get; set; }
         public string SugarLevel { get; set; }
         public string IceLevel { get; set; }

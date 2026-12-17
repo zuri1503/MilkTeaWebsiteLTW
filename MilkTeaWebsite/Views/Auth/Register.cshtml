@@ -2,50 +2,94 @@
     ViewBag.Title = "Đăng ký tài khoản";
 }
 
-<div style="max-width: 480px; margin: 20px auto;">
-    <h3 class="mb-3">Đăng ký tài khoản</h3>
-
-    @if (ViewBag.ErrorMessage != null)
-    {
-        <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
-    }
-
-    <form action="@Url.Action("Register", "Auth")" method="post" class="border p-4 bg-light">
-        <div class="mb-3">
-            <label for="username" class="form-label">Tên đăng nhập (*)</label>
-            <input type="text" id="username" name="username" class="form-control" required />
+<div class="mx-auto my-3" style="max-width: 500px;">
+    <div class="kpt-panel overflow-hidden">
+        <div class="kpt-invoice-head p-4 text-center">
+            <h1 class="h4 fw-bold mb-1 text-white">Đăng ký tài khoản</h1>
+            <p class="small opacity-75 mb-0">Tạo tài khoản thành viên tại KhoaPugTea</p>
         </div>
 
-        <div class="mb-3">
-            <label for="password" class="form-label">Mật khẩu (*)</label>
-            <input type="password" id="password" name="password" class="form-control" required />
-        </div>
+        <div class="p-4">
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="alert alert-danger py-2 small" role="alert">@ViewBag.ErrorMessage</div>
+            }
 
-        <div class="mb-3">
-            <label for="confirmPassword" class="form-label">Xác nhận mật khẩu (*)</label>
-            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required />
-        </div>
+            <form action="@Url.Action("Register", "Auth")" method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label small fw-semibold">Tên đăng nhập (*)</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           value="@ViewBag.Username"
+                           autocomplete="username"
+                           spellcheck="false"
+                           autocorrect="off"
+                           autocapitalize="none"
+                           class="form-control"
+                           placeholder="Chọn tên đăng nhập..."
+                           required />
+                </div>
 
-        <div class="mb-3">
-            <label for="fullName" class="form-label">Họ tên</label>
-            <input type="text" id="fullName" name="fullName" class="form-control" />
-        </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-sm-6">
+                        <label for="password" class="form-label small fw-semibold">Mật khẩu (*)</label>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               autocomplete="new-password"
+                               class="form-control"
+                               placeholder="Nhập mật khẩu..."
+                               required />
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="confirmPassword" class="form-label small fw-semibold">Xác nhận mật khẩu (*)</label>
+                        <input type="password"
+                               id="confirmPassword"
+                               name="confirmPassword"
+                               autocomplete="new-password"
+                               class="form-control"
+                               placeholder="Nhập lại mật khẩu..."
+                               required />
+                    </div>
+                </div>
 
-        <div class="mb-3">
-            <label for="phone" class="form-label">Số điện thoại</label>
-            <input type="text" id="phone" name="phone" class="form-control" />
-        </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="showRegPassword" onchange="toggleRegPasswords(this)" />
+                    <label class="form-check-label small text-muted" for="showRegPassword">Hiện mật khẩu</label>
+                </div>
 
-        <div class="mb-3">
-            <label for="address" class="form-label">Địa chỉ giao hàng</label>
-            <input type="text" id="address" name="address" class="form-control" />
-        </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-sm-6">
+                        <label for="fullName" class="form-label small fw-semibold">Họ tên</label>
+                        <input type="text" id="fullName" name="fullName" value="@ViewBag.FullName" autocomplete="name" class="form-control" placeholder="Nguyễn Văn A" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="phone" class="form-label small fw-semibold">Số điện thoại</label>
+                        <input type="tel" id="phone" name="phone" value="@ViewBag.Phone" autocomplete="tel" inputmode="tel" class="form-control" placeholder="0901234567" />
+                    </div>
+                </div>
 
-        <button type="submit" class="btn btn-primary w-100 mb-3">Đăng ký</button>
+                <div class="mb-4">
+                    <label for="address" class="form-label small fw-semibold">Địa chỉ giao hàng</label>
+                    <textarea id="address" name="address" rows="2" autocomplete="street-address" class="form-control" placeholder="Số nhà, đường, quận/huyện...">@ViewBag.Address</textarea>
+                </div>
 
-        <div class="text-center small">
-            Đã có tài khoản?
-            <a href="@Url.Action("Login", "Auth")">Quay lại đăng nhập</a>
+                <button type="submit" class="btn btn-kpt w-100 rounded-pill py-2 mb-3">Đăng ký tài khoản</button>
+
+                <div class="text-center small text-muted">
+                    Đã có tài khoản?
+                    <a href="@Url.Action("Login", "Auth")" class="text-kpt text-decoration-none fw-semibold">Quay lại đăng nhập</a>
+                </div>
+            </form>
         </div>
-    </form>
+    </div>
 </div>
+
+<script>
+    function toggleRegPasswords(checkbox) {
+        var inputType = checkbox.checked ? "text" : "password";
+        document.getElementById("password").type = inputType;
+        document.getElementById("confirmPassword").type = inputType;
+    }
+</script>

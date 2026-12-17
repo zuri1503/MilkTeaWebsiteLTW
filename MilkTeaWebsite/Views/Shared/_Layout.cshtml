@@ -8,50 +8,115 @@
             navCartCount += c.Quantity;
         }
     }
-@*  *@}
+    string currentController = ViewContext.RouteData.Values["controller"] != null
+        ? ViewContext.RouteData.Values["controller"].ToString()
+        : "";
+    string currentAction = ViewContext.RouteData.Values["action"] != null
+        ? ViewContext.RouteData.Values["action"].ToString()
+        : "";
+}
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewBag.Title - Website Bán Trà Sữa</title>
+    <title>@ViewBag.Title - KhoaPugTea</title>
     <link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Site.css")" rel="stylesheet" />
 </head>
-<body class="bg-white">
-    <header class="border-bottom bg-light py-3 mb-4">
-        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <h5 class="mb-0">
-                <a href="@Url.Action("Index", "Home")" class="text-decoration-none text-dark fw-bold">
-                    Website Bán Trà Sữa
+<body>
+    <a class="visually-hidden-focusable kpt-skip-link no-print" href="#main-content">Bỏ qua đến nội dung chính</a>
+    <header class="kpt-navbar sticky-top no-print">
+        <nav class="navbar navbar-expand-lg navbar-light py-2" aria-label="Điều hướng chính">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-kpt d-inline-flex align-items-center gap-2" href="@Url.Action("Index", "Home")">
+                    <span class="kpt-brand-icon" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8h12l-1.2 12.2A2 2 0 0 1 14.8 22H9.2a2 2 0 0 1-2-1.8L6 8Z"></path>
+                            <path d="M5 8h14"></path>
+                            <path d="M12 8l2-5"></path>
+                            <circle cx="10" cy="17" r="1" fill="currentColor"></circle>
+                            <circle cx="14" cy="18" r="1" fill="currentColor"></circle>
+                        </svg>
+                    </span>
+                    <span>KhoaPugTea</span>
                 </a>
-            </h5>
-            <div class="d-flex flex-wrap align-items-center gap-3">
-                <a href="@Url.Action("Index", "Home")" class="text-decoration-none text-dark">Trang chủ</a>
-                <a href="@Url.Action("Index", "Product")" class="text-decoration-none text-dark">Sản phẩm</a>
-                <a href="@Url.Action("Index", "Cart")" class="text-decoration-none text-dark">
-                    Giỏ hàng (@navCartCount)
-                </a>
-                @if (Session["AccountId"] != null)
-                {
-                    <a href="@Url.Action("History", "Cart")" class="text-decoration-none text-dark">Lịch sử đơn hàng</a>
-                    <span class="text-muted">Xin chào, <strong>@Session["Username"]</strong></span>
-                    <a href="@Url.Action("Logout", "Auth")" class="btn btn-outline-secondary btn-sm">Đăng xuất</a>
-                }
-                else
-                {
-                    <a href="@Url.Action("Login", "Auth")" class="btn btn-outline-primary btn-sm">Đăng nhập</a>
-                    <a href="@Url.Action("Register", "Auth")" class="btn btn-primary btn-sm">Đăng ký</a>
-                }
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               @(currentController == "Home" ? Html.Raw("aria-current=\"page\"") : Html.Raw(""))
+                               href="@Url.Action("Index", "Home")">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               @(currentController == "Product" ? Html.Raw("aria-current=\"page\"") : Html.Raw(""))
+                               href="@Url.Action("Index", "Product")">Thực đơn</a>
+                        </li>
+                        @if (Session["AccountId"] != null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   @(currentController == "Cart" && currentAction == "History" ? Html.Raw("aria-current=\"page\"") : Html.Raw(""))
+                                   href="@Url.Action("History", "Cart")">Lịch sử đơn hàng</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a href="@Url.Action("Index", "Cart")"
+                           class="btn btn-outline-kpt btn-sm rounded-pill px-3 d-inline-flex align-items-center gap-2"
+                           @(currentController == "Cart" && currentAction == "Index" ? Html.Raw("aria-current=\"page\"") : Html.Raw(""))>
+                            <span>Giỏ hàng</span>
+                            <span class="badge rounded-pill text-bg-dark">@navCartCount</span>
+                        </a>
+
+                        @if (Session["AccountId"] != null)
+                        {
+                            <a href="@Url.Action("Profile", "Auth")"
+                               class="kpt-user-pill"
+                               title="Xem thông tin tài khoản"
+                               @(currentController == "Auth" && currentAction == "Profile" ? Html.Raw("aria-current=\"page\"") : Html.Raw(""))>Xin chào, <strong>@Session["Username"]</strong></a>
+                            <a href="@Url.Action("Logout", "Auth")" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Đăng xuất</a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("Login", "Auth")" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Đăng nhập</a>
+                            <a href="@Url.Action("Register", "Auth")" class="btn btn-kpt btn-sm rounded-pill px-3">Đăng ký</a>
+                        }
+                    </div>
+                </div>
             </div>
-        </div>
+        </nav>
     </header>
 
-    <main class="container">
+    <main id="main-content" class="container py-4">
         @RenderBody()
     </main>
 
-    <footer class="container mt-5 pt-3 border-top text-muted">
-        <p class="small">Website Bán Trà Sữa - MSSV: 2500017501</p>
+    <footer class="kpt-footer py-4 no-print">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3 small">
+            <div>
+                <div class="fw-bold text-white fs-6">KhoaPugTea</div>
+                <div class="opacity-75">Website Bán Trà Sữa &bull; MSSV: 2500017501</div>
+            </div>
+            <div class="d-flex gap-3">
+                <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+                <a href="@Url.Action("Index", "Product")">Thực đơn</a>
+                <a href="@Url.Action("Index", "Cart")">Giỏ hàng</a>
+                @if (Session["AccountId"] != null)
+                {
+                    <a href="@Url.Action("Profile", "Auth")">Tài khoản</a>
+                }
+            </div>
+        </div>
     </footer>
+
+    <script src="@Url.Content("~/Scripts/bootstrap.bundle.min.js")"></script>
 </body>
 </html>

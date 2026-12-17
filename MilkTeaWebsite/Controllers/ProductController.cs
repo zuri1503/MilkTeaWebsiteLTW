@@ -1,5 +1,4 @@
-﻿using MilkTeaWebsite;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using MilkTeaWebsite.Models;
@@ -41,11 +40,11 @@ namespace MilkTeaWebsite.Controllers
                         select p;
             }
 
-            if (!string.IsNullOrEmpty(keyword))
+            string cleanKeyword = keyword != null ? keyword.Trim() : "";
+            if (!string.IsNullOrEmpty(cleanKeyword))
             {
-                string searchText = keyword.Trim();
                 query = from p in query
-                        where p.ProductName.Contains(searchText)
+                        where p.ProductName.Contains(cleanKeyword)
                         select p;
             }
 
@@ -53,7 +52,7 @@ namespace MilkTeaWebsite.Controllers
 
             ViewBag.Categories = categories;
             ViewBag.SelectedCategoryId = categoryId;
-            ViewBag.Keyword = keyword;
+            ViewBag.Keyword = cleanKeyword;
             ViewBag.CartCount = GetCartCount();
 
             return View(products);
@@ -82,6 +81,15 @@ namespace MilkTeaWebsite.Controllers
 
             ViewBag.CartCount = GetCartCount();
             return View(product);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                db.Dispose();
+            }
+            base.Dispose(disposing);
         }
     }
 }
