@@ -1,0 +1,40 @@
+# Visual Studio local files
+.vs/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+*.VC.db
+
+# Build and test output
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# NuGet packages restored from packages.config
+/packages/
+*.nupkg
+*.snupkg
+
+# Publish output and personal publish settings
+[Pp]ublish/
+_PublishedWebsites/
+*.publishsettings
+*.pubxml.user
+
+# Local databases and backups
+*.mdf
+*.ldf
+*.ndf
+*.bak
+
+# Temporary files
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
